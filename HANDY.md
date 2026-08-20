@@ -36,7 +36,7 @@ Kostenlos, dauerhaft, kein Ablaufdatum.
    - → *Create repository*
 
 3. **Dateien hochladen:** im neuen Repository auf *Add file* → *Upload files*.
-   Jetzt aus dem Windows-Explorer den **Inhalt** von `C:\Users\lkaiser\Fit_Lorena`
+   Jetzt aus dem Windows-Explorer den **Inhalt** von deinem Projektordner
    in das Browser-Fenster ziehen — also `index.html`, `manifest.json`, `sw.js`
    und die Ordner `css`, `js`, `icons`. Nicht den Ordner `Fit_Lorena` selbst,
    sondern das, was drin liegt.

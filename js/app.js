@@ -342,30 +342,40 @@
       renderNextHint();
       renderPlanList();
       renderHistory();
+      $('#explainPlans').textContent =
+        Store.planSet().key === 'cut'
+          ? 'Was ist der Unterschied zwischen A und B?'
+          : 'Wie funktioniert mein Plan?';
     }
   }
 
   function renderNextHint() {
+    const set = Store.planSet();
     const next = Store.nextPlanId();
-    const done = Store.getWorkouts().filter(w => w.planId === 'A' || w.planId === 'B');
-    const last = done[0];
+    const last = Store.getWorkouts().filter(w => !w.express)[0];
     $('#nextHint').innerHTML = last
       ? `Zuletzt: <b>${esc(PLANS[last.planId] ? PLANS[last.planId].short : last.name)}</b> am ${esc(formatDate(last.date))}. Heute ist <b>${esc(PLANS[next].short)}</b> dran.`
-      : `Fang mit <b>Training A</b> an. Beim nächsten Mal kommt B — die App merkt sich das für dich.`;
+      : `Dein Plan: <b>${esc(set.label)}</b>. Fang mit <b>${esc(PLANS[next].short)}</b> an — die App merkt sich danach, was jeweils folgt.`;
   }
 
   function renderPlanList() {
+    const set = Store.planSet();
     const next = Store.nextPlanId();
-    const ids = next === 'A' ? ['A', 'B', nextExpressId()] : ['B', 'A', nextExpressId()];
+    // heutigen Plan nach oben, Rest in Reihenfolge dahinter, Express zuletzt
+    const start = set.ids.indexOf(next);
+    const ordered = set.ids.slice(start).concat(set.ids.slice(0, start));
+    const ids = ordered.concat([nextExpressId()]);
+
     $('#planList').innerHTML = ids.map((id, i) => {
       const p = PLANS[id];
       const names = p.exercises.map(k => EXERCISES[k].name).join(' · ');
+      const sets = p.sets || 3;
       return `
         <button class="plan-card ${p.express ? 'express' : ''}" data-plan="${p.id}">
           <div class="plan-emoji">${p.emoji}</div>
           <div class="plan-body">
             <div class="plan-name">${esc(p.name)}${i === 0 ? ' — heute dran' : ''}</div>
-            <div class="plan-meta">${p.minutes} Min · ${esc(names)}</div>
+            <div class="plan-meta">${p.minutes} Min · ${p.exercises.length} Übungen · ${sets} Sätze<br>${esc(names)}</div>
           </div>
           <div class="plan-go">›</div>
         </button>`;
@@ -424,12 +434,16 @@
       durationSec: 0,
       exercises: plan.exercises.map(key => ({
         key,
-        sets: Array.from({ length: EXERCISES[key].sets }, () => ({ done: false, value: '' }))
+        // Aufbau-Pläne geben mehr Sätze vor als die Übung selbst
+        sets: Array.from({ length: plan.sets || EXERCISES[key].sets }, () => ({ done: false, value: '' }))
       }))
     };
+    // Startgewicht vorbelegen: Steigerung wenn fällig, sonst der letzte Wert
     w.exercises.forEach(ex => {
+      const prog = Store.shouldProgress(ex.key);
       const last = Store.lastValueFor(ex.key);
-      if (last) ex.sets.forEach(s => { s.value = String(last.value); });
+      const start = prog ? prog.suggest : (last ? last.value : null);
+      if (start !== null) ex.sets.forEach(s => { s.value = String(start); });
     });
     if (plan.express) Store.setLastExpress(plan.id);
     Store.setActive(w);
@@ -446,6 +460,7 @@
     $('#exerciseList').innerHTML = w.exercises.map((ex, ei) => {
       const meta = EXERCISES[ex.key];
       const last = Store.lastValueFor(ex.key);
+      const prog = Store.shouldProgress(ex.key);
       const complete = ex.sets.every(s => s.done);
       return `
         <div class="exercise-card ${complete ? 'complete' : ''}">
@@ -454,8 +469,10 @@
             <button class="ex-info-btn" data-info="${ex.key}" title="Technik ansehen">ℹ️</button>
           </div>
           <div class="ex-target">
-            ${meta.sets} × ${esc(meta.reps)} · ${esc(meta.muscle)}
-            ${last ? `<br><span class="ex-last">Letztes Mal: ${last.value} ${meta.unit}</span>` : ''}
+            ${ex.sets.length} × ${esc(meta.reps)} · ${esc(meta.muscle)}
+            ${prog
+              ? `<br><span class="ex-progress">↑ Zweimal ${prog.current} ${meta.unit} durchgezogen — heute ${prog.suggest} ${meta.unit} probieren</span>`
+              : last ? `<br><span class="ex-last">Letztes Mal: ${last.value} ${meta.unit}</span>` : ''}
           </div>
           ${ex.sets.map((s, si) => `
             <div class="set-row">
@@ -539,13 +556,16 @@
   }
 
   function showPlanExplanation() {
+    const set = Store.planSet();
+    const info = PLAN_INFO[set.key] || PLAN_INFO.cut;
     UI.modal(`
       <div class="recipe-detail">
-        <h3>${esc(PLAN_INFO.title)}</h3>
-        ${PLAN_INFO.blocks.map(b => `
+        <h3>${esc(info.title)}</h3>
+        <p class="rd-meta">${esc(set.note)}</p>
+        ${info.blocks.map(b => `
           <h4>${esc(b.h)}</h4>
           <p style="line-height:1.7;font-size:14px">${esc(b.p)}</p>`).join('')}
-        <div class="rd-note">Oben in der Trainingsansicht steht immer, welches heute dran ist. Du musst dir nichts merken.</div>
+        <div class="rd-note">Oben in der Trainingsansicht steht immer, welche Einheit heute dran ist. Du musst dir nichts merken. Der Plan wechselt automatisch mit, wenn du unter Profil dein Ziel oder deine Trainingstage änderst.</div>
       </div>`);
   }
 
@@ -773,6 +793,7 @@
         <div class="profile-num"><b>${c.kcal}</b><span>kcal Tagesziel</span></div>
         <div class="profile-num"><b>${c.protein} g</b><span>Protein Tagesziel</span></div>
       </div>
+      <div class="profile-explain"><b>Trainingsplan:</b> ${esc(Store.planSet().label)} · ${p.trainingDays}× pro Woche</div>
       <div class="profile-explain">${esc(ProfileCalc.explain(p))}</div>
       <div class="data-row">
         <button class="btn btn-ghost btn-sm" id="editProfile">Profil ändern</button>

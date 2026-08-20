@@ -73,6 +73,108 @@ const EXERCISES = {
     muscle: 'Rumpf',
     cue: 'Ellbogen unter den Schultern, Bauch fest anspannen, Po leicht nach unten kippen. Gerade Linie. Lieber 20 saubere Sekunden als 60 mit Hohlkreuz.',
     lazy: 'Zeit hochzählen lassen, nicht auf die Uhr starren. Abbrechen, sobald der Rücken durchhängt — das ist kein Versagen, das ist die Grenze für heute.'
+  },
+
+  /* ---------- Zusatzübungen für den Muskelaufbau ---------- */
+  bench: {
+    name: 'Bankdrücken (Kurzhantel)',
+    alt: 'Alternativ: Langhantel oder Brustpresse',
+    unit: 'kg',
+    sets: 4,
+    reps: '6–10',
+    muscle: 'Brust, Trizeps, vordere Schulter',
+    cue: 'Flach auf der Bank, Füße fest am Boden, Schulterblätter zusammen und nach unten. Hanteln auf Brusthöhe, Ellbogen etwa 45 Grad zum Körper — nicht rechtwinklig abspreizen. Kontrolliert bis auf Brusthöhe ab, dann hochdrücken.',
+    lazy: 'Kurzhanteln zuerst mit den Knien auf die Oberschenkel legen, dann zusammen mit dem Zurücklehnen hochkippen. So kommst du ohne fremde Hilfe in die Position.'
+  },
+  shoulderpress: {
+    name: 'Schulterdrücken',
+    alt: 'Sitzend mit Kurzhanteln oder an der Maschine',
+    unit: 'kg',
+    sets: 3,
+    reps: '8–12',
+    muscle: 'Schultern, Trizeps',
+    cue: 'Aufrecht sitzen, Rücken an die Lehne. Hanteln auf Ohrhöhe starten, Handflächen nach vorn. Nach oben drücken, ohne die Ellbogen durchzudrücken. Nicht ins Hohlkreuz ausweichen — wenn das passiert, ist das Gewicht zu hoch.',
+    lazy: 'Sitzend mit Rückenlehne ist deutlich einfacher zu kontrollieren als stehend. Fang damit an.'
+  },
+  lateral: {
+    name: 'Seitheben',
+    alt: 'Kurzhanteln oder Kabelzug einarmig',
+    unit: 'kg',
+    sets: 3,
+    reps: '12–15',
+    muscle: 'Seitliche Schulter',
+    cue: 'Leicht vorgebeugt, Ellbogen minimal gebeugt und fixiert. Arme seitlich bis Schulterhöhe heben, kleiner Finger leicht höher als Daumen. Langsam ablassen — hier macht das Ablassen den ganzen Reiz aus.',
+    lazy: 'Diese Übung braucht wenig Gewicht. 5 bis 8 kg reichen am Anfang völlig, alles darüber wird zum Schwungholen.'
+  },
+  bicep: {
+    name: 'Bizepscurls',
+    alt: 'Kurzhanteln, SZ-Stange oder Kabelzug',
+    unit: 'kg',
+    sets: 3,
+    reps: '8–12',
+    muscle: 'Bizeps, Unterarm',
+    cue: 'Oberarme bleiben am Körper und bewegen sich nicht. Nur der Unterarm arbeitet. Oben kurz anspannen, langsam ablassen. Kein Schwung aus dem Rücken.',
+    lazy: 'Wenn der Oberkörper mitpendelt, ist das Gewicht zu schwer. Mit dem Rücken an eine Wand stellen — dann geht Schummeln nicht mehr.'
+  },
+  tricep: {
+    name: 'Trizepsdrücken am Kabel',
+    alt: 'Alternativ: Dips an der Bank',
+    unit: 'kg',
+    sets: 3,
+    reps: '10–12',
+    muscle: 'Trizeps',
+    cue: 'Aufrecht vor dem Kabelzug, Ellbogen eng am Körper und fixiert. Nur die Unterarme bewegen sich nach unten, unten kurz strecken. Ellbogen wandern nicht nach hinten.',
+    lazy: 'Kein Kabelzug frei? Dips mit den Händen auf einer Bank, Füße vorne am Boden. Braucht null Ausrüstung.'
+  },
+  legpress: {
+    name: 'Beinpresse',
+    alt: 'Alternativ: Kniebeuge mit Kurzhantel',
+    unit: 'kg',
+    sets: 4,
+    reps: '8–12',
+    muscle: 'Beine, Po',
+    cue: 'Füße schulterbreit mittig auf die Platte. Knie kommen Richtung Brust, bis etwa 90 Grad erreicht sind — nicht weiter, sonst hebt das Becken ab. Über die ganze Fußsohle drücken, Knie oben nicht ganz durchstrecken.',
+    lazy: 'Die Beinpresse verträgt viel Gewicht. Hier kannst du am schnellsten steigern — der beste Ort, um Fortschritt zu sehen.'
+  },
+  legcurl: {
+    name: 'Beinbeuger (Maschine)',
+    alt: 'Liegend oder sitzend, je nach Gerät',
+    unit: 'kg',
+    sets: 3,
+    reps: '10–12',
+    muscle: 'Beinrückseite',
+    cue: 'Polster knapp über der Ferse, nicht auf der Wade. Kontrolliert beugen, oben kurz halten, langsam zurück. Das Becken bleibt auf der Bank.',
+    lazy: 'Wird gern weggelassen und ist genau deshalb bei den meisten die Schwachstelle. Drei Sätze, fünf Minuten.'
+  },
+  lunge: {
+    name: 'Ausfallschritte',
+    alt: 'Mit Kurzhanteln oder erstmal nur mit Körpergewicht',
+    unit: 'kg',
+    sets: 3,
+    reps: '8–10 je Bein',
+    muscle: 'Beine, Po, Balance',
+    cue: 'Großer Schritt nach vorn, hinteres Knie senkt sich Richtung Boden. Oberkörper bleibt aufrecht, vorderes Knie über dem Fuß. Über die vordere Ferse hochdrücken.',
+    lazy: 'Erst ohne Gewicht, bis du nicht mehr wackelst. Danach Kurzhanteln in beide Hände.'
+  },
+  calf: {
+    name: 'Wadenheben',
+    alt: 'An der Maschine oder auf einer Stufe mit Kurzhanteln',
+    unit: 'kg',
+    sets: 3,
+    reps: '12–15',
+    muscle: 'Waden',
+    cue: 'Fußballen auf der Kante, Fersen frei. Ganz nach unten absenken, dann so hoch wie möglich. Oben eine Sekunde halten — ohne die Pause passiert bei den Waden wenig.',
+    lazy: 'Kannst du am Ende jedes Trainings dranhängen, dauert drei Minuten.'
+  },
+  pullup: {
+    name: 'Klimmzüge (unterstützt)',
+    alt: 'An der Maschine mit Gegengewicht oder mit Band',
+    unit: 'kg',
+    sets: 3,
+    reps: 'so viele wie sauber gehen',
+    muscle: 'Rücken, Bizeps',
+    cue: 'Griff etwas weiter als schulterbreit. Erst die Schulterblätter nach unten ziehen, dann hochziehen bis das Kinn über die Stange kommt. Langsam ablassen, ohne durchzuhängen.',
+    lazy: 'Bei der unterstützten Maschine gilt: je höher das eingestellte Gewicht, desto leichter wird es. Klingt verkehrt, ist aber so.'
   }
 };
 
@@ -124,32 +226,178 @@ const PLANS = {
     minutes: 15,
     express: true,
     exercises: ['pushup', 'plank']
+  },
+
+  /* ---------- Muskelaufbau: Ganzkörper, 2–3× pro Woche ---------- */
+  GA: {
+    id: 'GA',
+    emoji: '💪',
+    name: 'Aufbau A — Drücken im Fokus',
+    short: 'Aufbau A',
+    desc: 'Ganzkörper mit Schwerpunkt Brust und Schulter.',
+    minutes: 60,
+    sets: 4,
+    exercises: ['squat', 'bench', 'latpull', 'shoulderpress', 'rdl', 'bicep']
+  },
+  GB: {
+    id: 'GB',
+    emoji: '🔩',
+    name: 'Aufbau B — Ziehen im Fokus',
+    short: 'Aufbau B',
+    desc: 'Ganzkörper mit Schwerpunkt Rücken und Beine.',
+    minutes: 60,
+    sets: 4,
+    exercises: ['legpress', 'row', 'chest', 'lunge', 'lateral', 'tricep']
+  },
+
+  /* ---------- Muskelaufbau: Split, 4–5× pro Woche ---------- */
+  OA: {
+    id: 'OA',
+    emoji: '🫱',
+    name: 'Oberkörper A',
+    short: 'Oberkörper A',
+    desc: 'Brust, Rücken, Schulter, Arme — schweres Drücken.',
+    minutes: 55,
+    sets: 4,
+    exercises: ['bench', 'latpull', 'shoulderpress', 'bicep', 'tricep']
+  },
+  UA: {
+    id: 'UA',
+    emoji: '🦵',
+    name: 'Unterkörper A',
+    short: 'Unterkörper A',
+    desc: 'Kniebeuge im Zentrum, dazu Beinrückseite und Rumpf.',
+    minutes: 50,
+    sets: 4,
+    exercises: ['squat', 'rdl', 'legpress', 'calf', 'plank']
+  },
+  OB: {
+    id: 'OB',
+    emoji: '🫲',
+    name: 'Oberkörper B',
+    short: 'Oberkörper B',
+    desc: 'Gleiche Muskeln, anderer Winkel — mehr Ziehen.',
+    minutes: 55,
+    sets: 4,
+    exercises: ['chest', 'row', 'pullup', 'lateral', 'tricep']
+  },
+  UB: {
+    id: 'UB',
+    emoji: '🏃',
+    name: 'Unterkörper B',
+    short: 'Unterkörper B',
+    desc: 'Beinpresse und einbeinige Arbeit gegen Ungleichgewichte.',
+    minutes: 50,
+    sets: 4,
+    exercises: ['legpress', 'legcurl', 'lunge', 'calf', 'plank']
   }
 };
 
+/* ============================================================
+   Welcher Plan-Satz gilt für wen?
+   Hängt am Ziel und an den Trainingstagen aus dem Profil.
+   ============================================================ */
+const PLAN_SETS = {
+  cut: {
+    ids: ['A', 'B'],
+    label: 'Ganzkörper A/B',
+    note: 'Zwei Ganzkörper-Einheiten im Wechsel. Bei 2–3× pro Woche ist das die effizienteste Aufteilung, um Muskeln zu halten, während Fett abgebaut wird.'
+  },
+  build: {
+    ids: ['GA', 'GB'],
+    label: 'Aufbau A/B',
+    note: 'Ganzkörper mit mehr Volumen: 6 Übungen, 4 Sätze. Bei 2–3× pro Woche wird jeder Muskel so oft genug getroffen, um zu wachsen.'
+  },
+  buildSplit: {
+    ids: ['OA', 'UA', 'OB', 'UB'],
+    label: 'Ober-/Unterkörper-Split',
+    note: 'Vier Einheiten im Wechsel: Oberkörper, Unterkörper, Oberkörper, Unterkörper. Ab 4× pro Woche schlägt der Split das Ganzkörpertraining, weil pro Einheit mehr Sätze auf weniger Muskeln entfallen.'
+  }
+};
+
+/** Wählt den passenden Plan-Satz zum Profil */
+function planSetKeyFor(profile) {
+  if (!profile || profile.goal !== 'aufbauen') return 'cut';
+  return (profile.trainingDays || 3) >= 4 ? 'buildSplit' : 'build';
+}
+
 const EXPRESS_IDS = ['E1', 'E2', 'E3'];
 
-/* Erklärung für den "Was ist A und B?"-Button */
+/* Erklärung hinter dem "Was ist der Unterschied?"-Button — je nach Plan-Satz */
 const PLAN_INFO = {
-  title: 'Warum es A und B gibt',
-  blocks: [
-    {
-      h: 'Kurzfassung',
-      p: 'A und B trainieren exakt dieselben Muskeln. Sie unterscheiden sich nur in den Geräten. Du wechselst einfach ab: erst A, beim nächsten Mal B, dann wieder A. Mehr musst du dir nicht merken — die App sagt dir oben immer, welches heute dran ist.'
-    },
-    {
-      h: 'Was ist der Unterschied?',
-      p: 'In A ziehst du am Latzug und drückst an der Brustpresse. Die Maschine führt die Bewegung, du kannst dich aufs Gewicht konzentrieren. In B machst du stattdessen Rudern und Liegestütze — da hältst du dich selbst stabil. Das trainiert zusätzlich den Rumpf.'
-    },
-    {
-      h: 'Warum nicht immer dasselbe?',
-      p: 'Zwei Gründe. Erstens Langeweile: dieselben fünf Übungen über Monate hält kaum jemand durch. Zweitens sind die Geräte im Firmen-Gym manchmal belegt — mit zwei Varianten hast du immer einen Plan B, im Wortsinn.'
-    },
-    {
-      h: 'Und wenn du es vergisst?',
-      p: 'Dann nimm irgendeins. Zweimal hintereinander A ist völlig egal. Der Unterschied zwischen A und B ist winzig gegen den Unterschied zwischen Training und keinem Training.'
-    }
-  ]
+  cut: {
+    title: 'Warum es A und B gibt',
+    blocks: [
+      {
+        h: 'Kurzfassung',
+        p: 'A und B trainieren exakt dieselben Muskeln. Sie unterscheiden sich nur in den Geräten. Du wechselst einfach ab: erst A, beim nächsten Mal B, dann wieder A. Mehr musst du dir nicht merken — die App sagt dir oben immer, welches heute dran ist.'
+      },
+      {
+        h: 'Was ist der Unterschied?',
+        p: 'In A ziehst du am Latzug und drückst an der Brustpresse. Die Maschine führt die Bewegung, du kannst dich aufs Gewicht konzentrieren. In B machst du stattdessen Rudern und Liegestütze — da hältst du dich selbst stabil. Das trainiert zusätzlich den Rumpf.'
+      },
+      {
+        h: 'Warum nicht immer dasselbe?',
+        p: 'Zwei Gründe. Erstens Langeweile: dieselben fünf Übungen über Monate hält kaum jemand durch. Zweitens sind die Geräte im Firmen-Gym manchmal belegt — mit zwei Varianten hast du immer einen Plan B, im Wortsinn.'
+      },
+      {
+        h: 'Und wenn du es vergisst?',
+        p: 'Dann nimm irgendeins. Zweimal hintereinander A ist völlig egal. Der Unterschied zwischen A und B ist winzig gegen den Unterschied zwischen Training und keinem Training.'
+      }
+    ]
+  },
+
+  build: {
+    title: 'Dein Aufbau-Plan',
+    blocks: [
+      {
+        h: 'Kurzfassung',
+        p: 'Zwei Ganzkörper-Einheiten im Wechsel: Aufbau A und Aufbau B. Beide treffen den ganzen Körper, setzen aber unterschiedliche Schwerpunkte. Du wechselst ab, die App zeigt oben, was dran ist.'
+      },
+      {
+        h: 'Warum Ganzkörper und kein Split?',
+        p: 'Bei zwei bis drei Einheiten pro Woche wächst du mit Ganzkörpertraining schneller. Jeder Muskel wird so zweimal wöchentlich gereizt statt nur einmal. Ein Split lohnt sich erst ab vier Einheiten — dann stellt die App automatisch um.'
+      },
+      {
+        h: 'Was ist anders als beim Abnehmen?',
+        p: 'Mehr Volumen: sechs Übungen statt fünf, vier Sätze statt drei, dazu gezielte Arbeit für Schultern und Arme. Der Wiederholungsbereich liegt tiefer — 6 bis 10 statt 8 bis 12, also schwerere Gewichte.'
+      },
+      {
+        h: 'Das Wichtigste überhaupt',
+        p: 'Progressive Überlastung. Muskeln wachsen nur, wenn die Belastung über die Wochen steigt. Trag deshalb jedes Gewicht ein. Wenn du dieselbe Übung zweimal hintereinander mit demselben Gewicht komplett durchziehst, sagt dir die App, dass du steigern sollst.'
+      },
+      {
+        h: 'Und das Essen?',
+        p: 'Ohne Kalorienüberschuss kein Aufbau. Die App rechnet dafür etwa 8 % über deinen Verbrauch und 1,9 g Protein pro Kilo. Das ist der zweite Hebel — Training allein reicht nicht.'
+      }
+    ]
+  },
+
+  buildSplit: {
+    title: 'Dein Split-Plan',
+    blocks: [
+      {
+        h: 'Kurzfassung',
+        p: 'Vier Einheiten im festen Wechsel: Oberkörper A, Unterkörper A, Oberkörper B, Unterkörper B. Dann wieder von vorn. Die App zeigt oben, welche dran ist — du musst nichts zählen.'
+      },
+      {
+        h: 'Warum jetzt ein Split?',
+        p: 'Ab vier Einheiten pro Woche wird Ganzkörpertraining zu lang und die Erholung zu knapp. Beim Split trainierst du pro Einheit weniger Muskeln, dafür mit mehr Sätzen. Jeder Muskel kommt trotzdem zweimal die Woche dran — der Bereich, in dem am meisten passiert.'
+      },
+      {
+        h: 'Was ist der Unterschied zwischen A und B?',
+        p: 'Dieselben Muskeln, andere Übungen und Winkel. Oberkörper A hat schweres Bankdrücken und Latzug, Oberkörper B setzt auf Brustpresse, Rudern und Klimmzüge. So wird jeder Muskel aus zwei Richtungen getroffen und es bleibt abwechslungsreich.'
+      },
+      {
+        h: 'Wie verteilst du die Tage?',
+        p: 'Zum Beispiel Montag, Dienstag, Donnerstag, Freitag. Zwischen zwei gleichen Einheiten sollten mindestens zwei Tage liegen. Wenn eine Einheit ausfällt: nicht nachholen, einfach beim nächsten Mal weitermachen, wo du warst.'
+      },
+      {
+        h: 'Das Wichtigste überhaupt',
+        p: 'Progressive Überlastung. Trag jedes Gewicht ein. Wenn du dieselbe Übung zweimal hintereinander mit demselben Gewicht komplett durchziehst, meldet sich die App und sagt, dass du steigern sollst. Ohne Steigerung wächst nichts, egal wie gut der Plan ist.'
+      }
+    ]
+  }
 };
 
 /* ============================================================

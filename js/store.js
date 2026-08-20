@@ -122,13 +122,47 @@ const Store = (() => {
 
   function addWorkout(w) {
     state.workouts.push(w);
-    if (w.planId === 'A' || w.planId === 'B') state.lastPlan = w.planId;
+    if (!w.express) state.lastPlan = w.planId;   // Express bricht die Rotation nicht
     save();
   }
 
-  /** A und B wechseln sich ab — die App merkt sich, was dran ist */
+  /** Welcher Plan-Satz gilt: Fettabbau, Aufbau oder Split */
+  function planSet() {
+    const key = typeof planSetKeyFor === 'function' ? planSetKeyFor(state.profile) : 'cut';
+    return PLAN_SETS[key] ? Object.assign({ key }, PLAN_SETS[key]) : Object.assign({ key: 'cut' }, PLAN_SETS.cut);
+  }
+
+  /** Die Pläne rotieren der Reihe nach — die App merkt sich, was dran ist */
   function nextPlanId() {
-    return state.lastPlan === 'A' ? 'B' : 'A';
+    const ids = planSet().ids;
+    const i = ids.indexOf(state.lastPlan);
+    return ids[(i + 1) % ids.length];   // unbekannt (-1) → erster Plan
+  }
+
+  /**
+   * Progressions-Check: Wurde dieselbe Übung in den letzten beiden
+   * Trainings mit demselben Gewicht komplett durchgezogen?
+   * Dann ist es Zeit für mehr — das ist der Kern des Muskelaufbaus.
+   */
+  function shouldProgress(exKey) {
+    const relevant = state.workouts
+      .filter(w => w.exercises.some(e => e.key === exKey))
+      .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id)
+      .slice(0, 2);
+    if (relevant.length < 2) return null;
+
+    const values = relevant.map(w => {
+      const ex = w.exercises.find(e => e.key === exKey);
+      const allDone = ex.sets.length > 0 && ex.sets.every(s => s.done);
+      const vals = ex.sets.map(s => parseFloat(s.value)).filter(v => !isNaN(v) && v > 0);
+      return { allDone, value: vals.length ? Math.max(...vals) : null };
+    });
+
+    if (!values.every(v => v.allDone && v.value !== null)) return null;
+    if (values[0].value !== values[1].value) return null;
+
+    const step = values[0].value >= 40 ? 5 : values[0].value >= 15 ? 2.5 : 1;
+    return { current: values[0].value, suggest: values[0].value + step };
   }
 
   function deleteWorkout(id) {
@@ -300,7 +334,8 @@ const Store = (() => {
     MEAL_SLOTS,
     todayKey, dateKey, parseKey, addDays, startOfWeek,
     getProfile, setProfile, hasProfile, getWeights, goals,
-    getWorkouts, workoutsOn, addWorkout, deleteWorkout, nextPlanId,
+    getWorkouts, workoutsOn, addWorkout, deleteWorkout,
+    nextPlanId, planSet, shouldProgress,
     workoutsThisWeek, workoutsThisMonth, lastValueFor, historyFor,
     getActive, setActive, clearActive, getLastExpress, setLastExpress,
     getDay, setMeal, setProtein, hasMeals, hasProtein,

@@ -12,7 +12,7 @@ Doppelklick auf `index.html`. Fertig.
 **Variante 2 — als lokale Website (nur falls du willst)**
 
 ```powershell
-cd C:\Users\lkaiser\Fit_Lorena
+cd <projektordner>
 npx serve .
 ```
 
@@ -49,16 +49,32 @@ gleichen Gerät geht es über *Fortschritt → Profil → Für jemand anderen ei
 
 ## Trainingspläne
 
-- **Training A — an den Maschinen** — Kniebeuge, Latzug, Brustpresse, Rum. Kreuzheben, Plank
-- **Training B — freie Gewichte** — Kniebeuge, Rudern, Liegestütze, Rum. Kreuzheben, Plank
-- **Express** (3 rotierende Varianten) — je 2 Übungen für den Notfall-Tag
+Der Plan wird aus dem Profil abgeleitet — Ziel und Trainingstage entscheiden:
 
-A und B trainieren dieselben Muskeln an anderen Geräten. Du wechselst ab; die App
-merkt sich, was dran ist, und zeigt es oben an. Der Button "Was ist der Unterschied
-zwischen A und B?" erklärt es in der App.
+| Ziel | Tage | Plan | Umfang |
+|---|---|---|---|
+| Fett abbauen / halten | egal | **Ganzkörper A/B** | 5 Übungen, 3 Sätze, 45 Min |
+| Muskeln aufbauen | 2–3× | **Aufbau A/B** | 6 Übungen, 4 Sätze, 60 Min |
+| Muskeln aufbauen | 4–5× | **Ober-/Unterkörper-Split** | 5 Übungen, 4 Sätze, 50–55 Min |
 
-Gewichte werden beim nächsten Training automatisch vorausgefüllt. Ändern kannst du
-sie direkt im Feld — es speichert bei jedem Tastendruck.
+Dazu immer verfügbar: **Express** (3 rotierende Varianten, je 2 Übungen, 15 Min)
+für Tage ohne Motivation. Express unterbricht die Rotation der Hauptpläne nicht.
+
+Die Pläne rotieren automatisch. Die App zeigt oben in der Trainingsansicht, welche
+Einheit dran ist — beim Split also der Reihe nach Oberkörper A, Unterkörper A,
+Oberkörper B, Unterkörper B. Der Button "Wie funktioniert mein Plan?" erklärt den
+jeweiligen Aufbau in der App.
+
+Ändert sich das Ziel im Profil, wechselt der Plan automatisch mit. Alte Trainings
+bleiben in der Historie erhalten.
+
+**Gewichte** werden beim nächsten Training vorausgefüllt. Hast du dieselbe Übung
+zweimal hintereinander mit demselben Gewicht komplett durchgezogen, schlägt die App
+eine Steigerung vor (+1 / +2,5 / +5 kg je nach Gewicht) und trägt sie gleich ein.
+Das ist progressive Überlastung — beim Muskelaufbau der entscheidende Punkt.
+
+**Neue Übungen** liegen in `js/data.js` unter `EXERCISES`, die Zusammenstellung in
+`PLANS` und `PLAN_SETS`.
 
 ## Essens-Auswertung
 

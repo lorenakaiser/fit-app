@@ -6,7 +6,7 @@
    Sonst liefert das Handy weiter die alte Version aus.
    ============================================================ */
 
-const CACHE = 'fit-definiert-v1';
+const CACHE = 'fit-definiert-v2';
 
 const FILES = [
   './',

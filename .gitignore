@@ -1,0 +1,17 @@
+# Backups enthalten persönliche Daten (Gewicht, Mahlzeiten, Fotos)
+# und gehören niemals in ein öffentliches Repository.
+fit-backup-*.json
+*.backup.json
+
+# Windows
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+
+# Editoren
+.vscode/
+.idea/
+*.swp
