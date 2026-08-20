@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#7C9885" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1B1E1C" media="(prefers-color-scheme: dark)">
+  <title>Fit &amp; Definiert</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Als App installierbar -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Fit">
+</head>
+<body>
+
+<!-- ============ ONBOARDING ============ -->
+<div class="onboarding" id="onboarding" hidden>
+  <div class="onb-inner">
+    <div class="onb-head">
+      <div class="onb-mark">🌿</div>
+      <h1 class="onb-title" id="onbTitle">Kurz zu dir</h1>
+      <p class="onb-text" id="onbText">—</p>
+    </div>
+    <form id="onbForm" class="onb-form" autocomplete="off"></form>
+    <div class="onb-preview" id="onbPreview" hidden></div>
+    <button class="btn btn-primary btn-block" id="onbSubmit">Los geht's</button>
+    <button class="btn btn-ghost btn-block" id="onbCancel" hidden>Abbrechen</button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">🌿</span>
+      <div>
+        <div class="brand-title" id="brandTitle">Fit &amp; Definiert</div>
+        <div class="brand-sub" id="todayLabel">—</div>
+      </div>
+    </div>
+    <div class="streak-pill" id="streakPill" title="Aktive Tage in Folge">
+      <span class="flame">🔥</span><span id="streakCount">0</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HEUTE ============ -->
+  <section class="view" id="view-heute">
+    <div class="hero-card">
+      <p class="hero-quote" id="heroQuote">—</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-value" id="statWeekWorkouts">0<span class="stat-sub">/3</span></div>
+        <div class="stat-label">Trainings diese Woche</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="statStreak">0</div>
+        <div class="stat-label">Tage-Streak</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="statMonth">0</div>
+        <div class="stat-label">Trainings im Monat</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Heute gegessen</h2>
+    <div class="goal-card" id="goalCard"></div>
+
+    <h2 class="section-title">Heute erledigt?</h2>
+    <div class="today-checks" id="todayChecks"></div>
+
+    <h2 class="section-title">Direkt loslegen</h2>
+    <div class="action-grid">
+      <button class="action-card primary" data-action="start-next">
+        <span class="action-icon">🏋️</span>
+        <span class="action-title" id="nextPlanTitle">Training A</span>
+        <span class="action-desc" id="nextPlanDesc">5 Übungen · ~45 Min</span>
+      </button>
+      <button class="action-card accent" data-action="start-express">
+        <span class="action-icon">⚡</span>
+        <span class="action-title">10-Minuten-Regel</span>
+        <span class="action-desc">Keine Lust? Trotzdem los.</span>
+      </button>
+      <button class="action-card" data-action="go-essen">
+        <span class="action-icon">🥗</span>
+        <span class="action-title">Essen notieren</span>
+        <span class="action-desc">Tippen, App wertet aus</span>
+      </button>
+      <button class="action-card" data-action="go-rezepte">
+        <span class="action-icon">🍳</span>
+        <span class="action-title">Rezept suchen</span>
+        <span class="action-desc">44 Ideen unter 15 Min</span>
+      </button>
+    </div>
+
+    <h2 class="section-title">Deine Woche</h2>
+    <div class="week-strip" id="weekStrip"></div>
+    <div class="legend">
+      <span><i class="dot dot-train"></i> Training</span>
+      <span><i class="dot dot-food"></i> Essen dokumentiert</span>
+      <span><i class="dot dot-protein"></i> Protein-Haken</span>
+    </div>
+  </section>
+
+  <!-- ============ TRAINING ============ -->
+  <section class="view" id="view-training" hidden>
+    <div id="workoutIdle">
+      <div class="next-hint" id="nextHint"></div>
+
+      <h2 class="section-title">Plan wählen</h2>
+      <div class="plan-list" id="planList"></div>
+      <button class="btn btn-ghost btn-block" id="explainPlans">Was ist der Unterschied zwischen A und B?</button>
+
+      <h2 class="section-title">Letzte Trainings</h2>
+      <div id="workoutHistory" class="history-list"></div>
+    </div>
+
+    <div id="workoutActive" hidden>
+      <div class="workout-header">
+        <div>
+          <div class="workout-name" id="activeWorkoutName">—</div>
+          <div class="workout-meta"><span id="activeTimer">00:00</span> · <span id="activeProgress">0 / 0 Sätze</span></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="cancelWorkout">Abbrechen</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="workoutProgressFill"></div></div>
+
+      <div id="exerciseList" class="exercise-list"></div>
+
+      <button class="btn btn-primary btn-block" id="finishWorkout">Training abschließen ✓</button>
+      <p class="hint">Nicht alles geschafft? Abschließen zählt trotzdem. Angefangen ist gewonnen.</p>
+    </div>
+  </section>
+
+  <!-- ============ REZEPTE ============ -->
+  <section class="view" id="view-rezepte" hidden>
+    <div id="weaknessSection"></div>
+
+    <h2 class="section-title">Rezepte</h2>
+    <p class="section-hint">Nichts über 15 Minuten Arbeit. Rezepte mit deinen No-Gos sind ausgeblendet.</p>
+    <div class="chip-row" id="recipeFilters"></div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+  </section>
+
+  <!-- ============ ESSEN ============ -->
+  <section class="view" id="view-essen" hidden>
+    <div class="date-nav">
+      <button class="btn btn-ghost btn-sm" id="mealPrevDay">←</button>
+      <div class="date-nav-label" id="mealDateLabel">Heute</div>
+      <button class="btn btn-ghost btn-sm" id="mealNextDay">→</button>
+    </div>
+    <p class="section-hint">Tipp einfach, was du gegessen hast — Stichworte reichen. Die App erkennt die Lebensmittel und sagt dir, wie der Tag aussieht.</p>
+
+    <div id="mealSlots" class="meal-slots"></div>
+
+    <div class="protein-card">
+      <div>
+        <div class="protein-title">Genug Protein dabei gewesen?</div>
+        <div class="protein-sub">Dein eigenes Gefühl — unabhängig von der Schätzung unten.</div>
+      </div>
+      <div class="toggle-group" id="proteinToggle">
+        <button data-val="yes">Ja</button>
+        <button data-val="no">Nein</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">Auswertung</h2>
+    <div id="feedbackBox"></div>
+  </section>
+
+  <!-- ============ FORTSCHRITT ============ -->
+  <section class="view" id="view-fortschritt" hidden>
+    <h2 class="section-title">Dein Profil</h2>
+    <div class="profile-card" id="profileCard"></div>
+
+    <h2 class="section-title">Kalender</h2>
+    <div class="cal-nav">
+      <button class="btn btn-ghost btn-sm" id="calPrev">←</button>
+      <div class="cal-title" id="calTitle">—</div>
+      <button class="btn btn-ghost btn-sm" id="calNext">→</button>
+    </div>
+    <div class="calendar" id="calendar"></div>
+    <div class="legend">
+      <span><i class="dot dot-train"></i> Training</span>
+      <span><i class="dot dot-food"></i> Essen dokumentiert</span>
+      <span><i class="dot dot-protein"></i> Protein-Haken</span>
+    </div>
+
+    <h2 class="section-title">Kraft-Entwicklung</h2>
+    <div id="strengthList" class="strength-list"></div>
+
+    <h2 class="section-title">Spiegel-Check</h2>
+    <p class="section-hint">1x im Monat. Die Waage lügt, das Foto nicht.</p>
+    <label class="btn btn-primary btn-block" for="photoInput">📸 Foto hinzufügen</label>
+    <input type="file" id="photoInput" accept="image/*" hidden>
+    <div class="photo-grid" id="photoGrid"></div>
+
+    <h2 class="section-title">Daten</h2>
+    <button class="btn btn-primary btn-block" id="installApp" hidden style="margin-top:0;margin-bottom:12px">
+      📲 Als App installieren
+    </button>
+    <div class="data-row">
+      <button class="btn btn-ghost btn-sm" id="exportData">Backup exportieren</button>
+      <label class="btn btn-ghost btn-sm" for="importData">Backup laden</label>
+      <input type="file" id="importData" accept="application/json" hidden>
+      <button class="btn btn-ghost btn-sm danger" id="resetData">Alles löschen</button>
+    </div>
+    <p class="hint" id="storageInfo">—</p>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-view="heute"><span>🏠</span>Heute</button>
+  <button class="tab" data-view="training"><span>🏋️</span>Training</button>
+  <button class="tab" data-view="rezepte"><span>🍳</span>Rezepte</button>
+  <button class="tab" data-view="essen"><span>🥗</span>Essen</button>
+  <button class="tab" data-view="fortschritt"><span>📈</span>Fortschritt</button>
+</nav>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Schließen">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/foods.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  /* Service Worker macht die App offline-fähig.
+     Läuft nur über http(s) — beim Öffnen per Doppelklick (file://) wird das
+     einfach übersprungen, die App funktioniert dann trotzdem ganz normal. */
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js')
+        .catch(err => console.warn('Service Worker nicht registriert:', err));
+    });
+  }
+</script>
+</body>
+</html>
