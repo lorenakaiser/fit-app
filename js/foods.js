@@ -32,8 +32,17 @@ const FOODS = [
   { name: 'Rindersteak',     keys: ['steak', 'rindfleisch', 'rind'],        per: { kcal: 190, p: 26  }, portion: 150, unit: 'Portion' },
   { name: 'Schnitzel',       keys: ['schnitzel', 'cordon bleu'],            per: { kcal: 290, p: 18  }, portion: 180, unit: 'Stück' },
   { name: 'Schweinefleisch', keys: ['schwein', 'schweinefleisch', 'braten', 'kotelett'], per: { kcal: 240, p: 22 }, portion: 150, unit: 'Portion' },
-  { name: 'Wurst',           keys: ['wurst', 'salami', 'bratwurst', 'wiener', 'leberkaese', 'currywurst'], per: { kcal: 300, p: 13 }, portion: 80, unit: 'Portion' },
-  { name: 'Schinken',        keys: ['schinken', 'kochschinken'],            per: { kcal: 110, p: 20  }, portion: 40, unit: 'Portion' },
+  { name: 'Wurst',           keys: ['wurst', 'aufschnitt', 'kabanossi', 'landjaeger'], per: { kcal: 300, p: 13 }, portion: 80, unit: 'Portion' },
+  { name: 'Salami',          keys: ['salami'],                              per: { kcal: 380, p: 19  }, portion: 40, unit: 'Portion' },
+  { name: 'Bratwurst',       keys: ['bratwurst', 'rostbratwurst', 'nuernberger', 'grillwurst'], per: { kcal: 290, p: 13 }, portion: 100, unit: 'Stück' },
+  { name: 'Weißwurst',       keys: ['weisswurst'],                          per: { kcal: 250, p: 12  }, portion: 100, unit: 'Stück' },
+  { name: 'Wiener Würstchen',keys: ['wiener', 'wuerstchen', 'saitenwurst', 'frankfurter'], per: { kcal: 280, p: 12 }, portion: 100, unit: 'Paar' },
+  { name: 'Currywurst',      keys: ['currywurst'],                          per: { kcal: 300, p: 12  }, portion: 150, unit: 'Portion' },
+  { name: 'Leberkäse',       keys: ['leberkaese', 'fleischkaese', 'leberkas'], per: { kcal: 280, p: 13 }, portion: 120, unit: 'Scheibe' },
+  { name: 'Frikadelle',      keys: ['frikadelle', 'fleischpflanzerl', 'bulette', 'hackbraten'], per: { kcal: 250, p: 17 }, portion: 100, unit: 'Stück' },
+  { name: 'Gulasch',         keys: ['gulasch', 'geschnetzeltes', 'roulade'], per: { kcal: 160, p: 18  }, portion: 250, unit: 'Portion' },
+  { name: 'Schweinsbraten',  keys: ['schweinsbraten', 'krustenbraten', 'ente', 'gans'], per: { kcal: 280, p: 25 }, portion: 200, unit: 'Portion' },
+  { name: 'Schinken',        keys: ['schinken', 'kochschinken', 'rohschinken'], per: { kcal: 110, p: 20 }, portion: 40, unit: 'Portion' },
   { name: 'Thunfisch',       keys: ['thunfisch', 'tunfisch'],               per: { kcal: 110, p: 24  }, portion: 120, unit: 'Dose' },
   { name: 'Lachs',           keys: ['lachs'],                               per: { kcal: 200, p: 20  }, portion: 130, unit: 'Filet' },
   { name: 'Fisch',           keys: ['fisch', 'seelachs', 'kabeljau', 'dorsch', 'forelle'], per: { kcal: 90, p: 19 }, portion: 150, unit: 'Filet' },
@@ -46,8 +55,12 @@ const FOODS = [
   { name: 'Pommes',          keys: ['pommes', 'fritten', 'wedges'],         per: { kcal: 290, p: 3.5 }, portion: 150, unit: 'Portion' },
   { name: 'Nudeln',          keys: ['nudeln', 'pasta', 'spaghetti', 'penne', 'spatzle', 'spaetzle', 'maultaschen'], per: { kcal: 155, p: 5.5 }, portion: 250, unit: 'Portion' },
   { name: 'Reis',            keys: ['reis'],                                per: { kcal: 130, p: 2.7 }, portion: 220, unit: 'Portion' },
-  { name: 'Brot',            keys: ['brot', 'scheibe brot', 'vollkornbrot', 'toast', 'graubrot'], per: { kcal: 250, p: 8 }, portion: 45, unit: 'Scheibe' },
-  { name: 'Brötchen',        keys: ['broetchen', 'brotchen', 'semmel', 'weckerl', 'baguette'], per: { kcal: 265, p: 8.5 }, portion: 70, unit: 'Stück' },
+  { name: 'Brot',            keys: ['brot', 'vollkornbrot', 'toast', 'toastbrot', 'graubrot', 'mischbrot', 'roggenbrot'], per: { kcal: 250, p: 8 }, portion: 45, unit: 'Scheibe' },
+  { name: 'Brötchen',        keys: ['broetchen', 'semmel', 'weckerl', 'baguette', 'laugenstange', 'kaisersemmel'], per: { kcal: 265, p: 8.5 }, portion: 70, unit: 'Stück' },
+  { name: 'Brezel',          keys: ['brezel', 'brezn', 'breze', 'laugenbrezel'], per: { kcal: 300, p: 9 }, portion: 90, unit: 'Stück' },
+  { name: 'Kartoffelsalat',  keys: ['kartoffelsalat'],                      per: { kcal: 140, p: 2.5 }, portion: 200, unit: 'Portion' },
+  { name: 'Nudelsalat',      keys: ['nudelsalat', 'pastasalat'],            per: { kcal: 200, p: 5   }, portion: 200, unit: 'Portion' },
+  { name: 'Kroketten',       keys: ['kroketten', 'kroepfe', 'reibekuchen', 'kartoffelpuffer'], per: { kcal: 240, p: 3.5 }, portion: 150, unit: 'Portion' },
   { name: 'Haferflocken',    keys: ['haferflocken', 'porridge', 'oatmeal', 'muesli', 'musli', 'cornflakes'], per: { kcal: 370, p: 13 }, portion: 60, unit: 'Portion' },
   { name: 'Couscous',        keys: ['couscous', 'bulgur', 'quinoa'],        per: { kcal: 130, p: 4.5 }, portion: 200, unit: 'Portion' },
   { name: 'Knödel',          keys: ['knoedel', 'knodel', 'kloesse', 'klose'], per: { kcal: 130, p: 3 }, portion: 200, unit: 'Portion' },
@@ -67,6 +80,13 @@ const FOODS = [
   { name: 'Gemüse',          keys: ['gemuese', 'gemuse', 'mischgemuese'],   per: { kcal: 35,  p: 2   }, portion: 200, unit: 'Portion' },
   { name: 'Spinat',          keys: ['spinat'],                              per: { kcal: 23,  p: 2.9 }, portion: 150, unit: 'Portion' },
   { name: 'Avocado',         keys: ['avocado'],                             per: { kcal: 160, p: 2   }, portion: 100, unit: 'halbe' },
+  { name: 'Blumenkohl',      keys: ['blumenkohl', 'kohlrabi', 'rosenkohl', 'weisskohl', 'rotkohl', 'kraut', 'sauerkraut'], per: { kcal: 30, p: 2.5 }, portion: 200, unit: 'Portion' },
+  { name: 'Erbsen',          keys: ['erbsen'],                              per: { kcal: 80,  p: 5.5 }, portion: 150, unit: 'Portion' },
+  { name: 'Bohnen',          keys: ['bohnen', 'kidneybohnen', 'gruene bohnen'], per: { kcal: 90, p: 6 }, portion: 150, unit: 'Portion' },
+  { name: 'Linsen',          keys: ['linsen', 'kichererbsen', 'hummus'],    per: { kcal: 120, p: 8   }, portion: 150, unit: 'Portion' },
+  { name: 'Süßkartoffel',    keys: ['suesskartoffel', 'kuerbis', 'rote bete'], per: { kcal: 85, p: 1.6 }, portion: 200, unit: 'Portion' },
+  { name: 'Krautsalat',      keys: ['krautsalat', 'coleslaw'],              per: { kcal: 110, p: 1.2 }, portion: 120, unit: 'Portion' },
+  { name: 'Tofu',            keys: ['tofu'],                                per: { kcal: 130, p: 14  }, portion: 150, unit: 'Portion' },
 
   /* ---------- Obst ---------- */
   { name: 'Banane',          keys: ['banane', 'bananen'],                   per: { kcal: 89,  p: 1.1 }, portion: 120, unit: 'Stück' },
@@ -78,6 +98,9 @@ const FOODS = [
   { name: 'Birne',           keys: ['birne'],                               per: { kcal: 55,  p: 0.4 }, portion: 150, unit: 'Stück' },
   { name: 'Melone',          keys: ['melone', 'wassermelone'],              per: { kcal: 32,  p: 0.6 }, portion: 200, unit: 'Portion' },
   { name: 'Obst',            keys: ['obst', 'obstsalat'],                   per: { kcal: 55,  p: 0.7 }, portion: 150, unit: 'Portion' },
+  { name: 'Kirschen',        keys: ['kirschen', 'pflaumen', 'pfirsich', 'nektarine', 'aprikose'], per: { kcal: 55, p: 0.9 }, portion: 150, unit: 'Portion' },
+  { name: 'Ananas',          keys: ['ananas', 'kiwi', 'mango'],             per: { kcal: 58,  p: 0.6 }, portion: 150, unit: 'Portion' },
+  { name: 'Trockenfrüchte',  keys: ['datteln', 'rosinen', 'trockenfruechte', 'studentenfutter'], per: { kcal: 300, p: 3 }, portion: 40, unit: 'Handvoll' },
 
   /* ---------- Fett, Nüsse, Saucen ---------- */
   { name: 'Öl',              keys: ['oel', 'olivenoel', 'rapsoel'],         per: { kcal: 880, p: 0   }, portion: 10, unit: 'EL' },
@@ -98,6 +121,11 @@ const FOODS = [
   { name: 'Sushi',           keys: ['sushi', 'maki'],                       per: { kcal: 150, p: 6   }, portion: 250, unit: 'Portion' },
   { name: 'Suppe',           keys: ['suppe', 'eintopf', 'bruehe', 'brühe'], per: { kcal: 55,  p: 2.5 }, portion: 300, unit: 'Teller' },
   { name: 'Auflauf',         keys: ['auflauf', 'gratin', 'lasagne'],        per: { kcal: 150, p: 8   }, portion: 350, unit: 'Portion' },
+  // "Spätzle" allein bleibt bei den Nudeln — nur das fertige Gericht zählt hier
+  { name: 'Käsespätzle',     keys: ['kaesespaetzle', 'allgaeuer kaesspatzen'], per: { kcal: 210, p: 9 }, portion: 300, unit: 'Portion' },
+  { name: 'Risotto',         keys: ['risotto', 'paella'],                   per: { kcal: 145, p: 4.5 }, portion: 300, unit: 'Portion' },
+  { name: 'Pizzabrötchen',   keys: ['pizzabroetchen', 'pizzaschnecke'],     per: { kcal: 280, p: 9   }, portion: 150, unit: 'Portion' },
+  { name: 'Salatteller',     keys: ['salatteller', 'bowl', 'salatbowl'],    per: { kcal: 70,  p: 4   }, portion: 300, unit: 'Portion' },
 
   /* ---------- Süßes & Snacks ---------- */
   { name: 'Eis',             keys: ['eis', 'eiscreme', 'eiskugel', 'kugel eis', 'magnum', 'eisbecher'], per: { kcal: 200, p: 3.5 }, portion: 100, unit: 'Portion' },
@@ -106,13 +134,22 @@ const FOODS = [
   { name: 'Kekse',           keys: ['kekse', 'keks', 'plaetzchen', 'platzchen', 'butterkeks'], per: { kcal: 470, p: 6 }, portion: 40, unit: 'Portion' },
   { name: 'Chips',           keys: ['chips', 'flips', 'salzstangen', 'cracker'], per: { kcal: 530, p: 6 }, portion: 50, unit: 'Portion' },
   { name: 'Gummibärchen',    keys: ['gummibaerchen', 'gummibarchen', 'haribo', 'weingummi', 'suessigkeiten'], per: { kcal: 340, p: 6 }, portion: 50, unit: 'Portion' },
-  { name: 'Pudding',         keys: ['pudding', 'grießbrei', 'griessbrei', 'milchreis'], per: { kcal: 120, p: 3.5 }, portion: 200, unit: 'Becher' },
+  { name: 'Pudding',         keys: ['pudding', 'griessbrei'],               per: { kcal: 120, p: 3.5 }, portion: 200, unit: 'Becher' },
+  { name: 'Milchreis',       keys: ['milchreis'],                           per: { kcal: 130, p: 3.6 }, portion: 250, unit: 'Portion' },
+  { name: 'Reiswaffeln',     keys: ['reiswaffel'],                          per: { kcal: 380, p: 8   }, portion: 20, unit: 'Portion' },
   { name: 'Nutella',         keys: ['nutella', 'nussnougatcreme'],          per: { kcal: 540, p: 6   }, portion: 20, unit: 'EL' },
   { name: 'Popcorn',         keys: ['popcorn'],                             per: { kcal: 450, p: 8   }, portion: 50, unit: 'Portion' },
+  { name: 'Kaiserschmarrn',  keys: ['kaiserschmarrn', 'dampfnudel', 'germknoedel', 'pfannkuchen', 'crepe', 'waffel'], per: { kcal: 260, p: 6 }, portion: 250, unit: 'Portion' },
+  { name: 'Käsekuchen',      keys: ['kaesekuchen', 'tiramisu', 'cheesecake'], per: { kcal: 300, p: 7 }, portion: 130, unit: 'Stück' },
+  { name: 'Müsliriegel',     keys: ['muesliriegel', 'haferriegel'],         per: { kcal: 420, p: 6   }, portion: 30, unit: 'Riegel' },
+  { name: 'Quarkbällchen',   keys: ['quarkbaellchen', 'berliner', 'krapfen'], per: { kcal: 390, p: 6 }, portion: 70, unit: 'Stück' },
 
   /* ---------- Getränke ---------- */
   { name: 'Cola/Limo',       keys: ['cola', 'limo', 'limonade', 'fanta', 'sprite', 'eistee', 'energydrink', 'energy drink'], per: { kcal: 42, p: 0 }, portion: 330, unit: 'Dose' },
   { name: 'Saft',            keys: ['saft', 'orangensaft', 'apfelsaft', 'smoothie'], per: { kcal: 45, p: 0.5 }, portion: 250, unit: 'Glas' },
+  { name: 'Schorle',         keys: ['schorle', 'apfelschorle'],             per: { kcal: 22,  p: 0.2 }, portion: 300, unit: 'Glas' },
+  { name: 'Kakao',           keys: ['kakao', 'trinkschokolade'],            per: { kcal: 80,  p: 3.4 }, portion: 250, unit: 'Tasse' },
+  { name: 'Buttermilch',     keys: ['buttermilch', 'kefir', 'ayran'],       per: { kcal: 40,  p: 3.5 }, portion: 250, unit: 'Glas' },
   { name: 'Bier',            keys: ['bier', 'radler', 'weizen'],            per: { kcal: 43,  p: 0.5 }, portion: 500, unit: 'Glas' },
   { name: 'Wein',            keys: ['wein', 'weisswein', 'rotwein', 'sekt', 'prosecco', 'aperol'], per: { kcal: 80, p: 0.1 }, portion: 200, unit: 'Glas' },
   { name: 'Cocktail',        keys: ['cocktail', 'longdrink', 'vodka', 'wodka', 'gin', 'schnaps'], per: { kcal: 160, p: 0 }, portion: 200, unit: 'Glas' },
@@ -135,19 +172,65 @@ const FoodParser = (() => {
       .replace(/\s+/g, ' ');
   }
 
-  /* Alle Keys nach Länge sortiert — "magerquark" muss vor "quark" greifen,
-     sonst wird der Becher Magerquark als normaler Quark verbucht. */
+  /**
+   * Reduziert ein Wort auf seinen Stamm, damit "Bratwürste" und "Bratwurst"
+   * zusammenfinden. Zwei Schritte:
+   *
+   * 1. Umlaut-Rückbildung (ue→u, ae→a, oe→o). Der Plural bildet im Deutschen
+   *    oft einen Umlaut — "Wurst" wird zu "Würste". Ohne diesen Schritt haben
+   *    Singular und Plural keinen gemeinsamen Buchstaben mehr an der Stelle.
+   *
+   * 2. Endungen abschneiden (-en, -er, -es, -e, -n, -s).
+   *
+   * Beides greift erst ab 6 Zeichen und nur, wenn mindestens 4 übrig bleiben.
+   * Sonst würde aus "Eis" ein "Ei" — zwei völlig verschiedene Lebensmittel.
+   */
+  function stem(word) {
+    let w = word.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
+    if (w.length >= 6) {
+      const cut = w.replace(/(en|er|es|n|e|s)$/, '');
+      if (cut.length >= 4) w = cut;
+    }
+    return w;
+  }
+
+  /* Alle Suchbegriffe als Stämme, nach Länge sortiert — "magerquark" muss vor
+     "quark" greifen, sonst wird der Becher Magerquark als normaler Quark
+     verbucht. Mehrwort-Begriffe ("rote bete") werden Wort für Wort gestemmt. */
   const INDEX = (() => {
     const out = [];
-    FOODS.forEach(f => f.keys.forEach(k => out.push({ key: normalize(k), food: f })));
+    FOODS.forEach(f => f.keys.forEach(k => {
+      const s = normalize(k).trim().split(' ').map(stem).join(' ');
+      out.push({ key: s, food: f, words: s.split(' ').length });
+    }));
     return out.sort((a, b) => b.key.length - a.key.length);
   })();
+
+  /* Ab dieser Stammlänge darf ein Begriff auch als Teil eines zusammengesetzten
+     Wortes gelten — "leberkas" in "leberkassemmel". Kürzere Stämme wie "kase"
+     bräuchten das auch, greifen aber nur am Wortanfang oder -ende (siehe unten),
+     damit "reis" nicht in "preiselbeeren" landet. */
+  const MIN_COMPOUND = 4;
 
   const WORD_NUMBERS = {
     'ein': 1, 'eine': 1, 'einen': 1, 'eins': 1, 'halbe': 0.5, 'halber': 0.5, 'halbes': 0.5,
     'zwei': 2, 'drei': 3, 'vier': 4, 'fuenf': 5, 'sechs': 6, 'sieben': 7, 'acht': 8,
     'neun': 9, 'zehn': 10, 'paar': 2, 'ein paar': 2
   };
+
+  /**
+   * Zerlegt den Text in Wörter und merkt sich, wo jedes stand.
+   * Die Position wird für die Mengenerkennung gebraucht.
+   */
+  function tokenize(text) {
+    const tokens = [];
+    const re = /[a-z0-9]+/g;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      tokens.push({ raw: m[0], stem: stem(m[0]), start: m.index, end: m.index + m[0].length });
+    }
+    return tokens;
+  }
 
   /**
    * Sucht direkt vor dem Treffer nach einer Menge.
@@ -186,43 +269,73 @@ const FoodParser = (() => {
     const text = normalize(raw);
     if (!text.trim()) return { items: [], kcal: 0, protein: 0, unknown: false };
 
-    // Bereits verbrauchte Textstellen, damit nichts doppelt zählt
-    const taken = new Array(text.length).fill(false);
-    const items = [];
+    const tokens = tokenize(text);
+    if (!tokens.length) return { items: [], kcal: 0, protein: 0, unknown: false };
 
+    /* Belegte Stellen je Token — verhindert, dass ein Wort doppelt zählt.
+       In "leberkassemmel" darf "leberkas" und "semmel" je einmal greifen,
+       aber "wurst" nicht zusätzlich innerhalb eines schon belegten Bereichs. */
+    const used = tokens.map(t => new Array(t.stem.length).fill(false));
+    const hits = [];
+
+    const claim = (ti, from, to) => {
+      for (let i = from; i < to; i++) if (used[ti][i]) return false;
+      for (let i = from; i < to; i++) used[ti][i] = true;
+      return true;
+    };
+
+    // Längste Begriffe zuerst, damit "magerquark" vor "quark" zieht
     for (const entry of INDEX) {
+
+      /* Mehrwort-Begriffe wie "rote bete": aufeinanderfolgende Tokens prüfen */
+      if (entry.words > 1) {
+        const parts = entry.key.split(' ');
+        for (let i = 0; i + parts.length <= tokens.length; i++) {
+          const fits = parts.every((p, k) => tokens[i + k].stem === p);
+          if (!fits) continue;
+          if (!parts.every((p, k) => claim(i + k, 0, tokens[i + k].stem.length))) continue;
+          hits.push({ entry, tokenIndex: i });
+        }
+        continue;
+      }
+
       const key = entry.key;
-      let from = 0;
-      while (true) {
-        const at = text.indexOf(key, from);
-        if (at === -1) break;
-        from = at + key.length;
+      for (let ti = 0; ti < tokens.length; ti++) {
+        const s = tokens[ti].stem;
 
-        // nur ganze Wörter
-        const charBefore = at > 0 ? text[at - 1] : ' ';
-        const charAfter  = at + key.length < text.length ? text[at + key.length] : ' ';
-        const isBoundary = /[^a-z0-9]/.test(charBefore) && /[^a-z0-9]/.test(charAfter);
-        if (!isBoundary) continue;
+        // 1. Das ganze Wort ist der Begriff
+        if (s === key) {
+          if (claim(ti, 0, s.length)) hits.push({ entry, tokenIndex: ti });
+          continue;
+        }
 
-        // Überschneidung mit einem längeren, bereits erkannten Begriff?
-        let overlap = false;
-        for (let i = at; i < at + key.length; i++) if (taken[i]) { overlap = true; break; }
-        if (overlap) continue;
-
-        for (let i = at; i < at + key.length; i++) taken[i] = true;
-
-        const f = entry.food;
-        const q = findQuantity(text, at, f);
-        const grams = q.grams !== null ? q.grams : f.portion * q.factor;
-        items.push({
-          name: f.name,
-          grams: Math.round(grams),
-          kcal: Math.round(f.per.kcal * grams / 100),
-          protein: Math.round(f.per.p * grams / 100 * 10) / 10,
-          unit: f.unit
-        });
+        // 2. Teil eines zusammengesetzten Wortes — aber nur am Anfang oder Ende.
+        //    "leberkassemmel" → leberkas + semmel. "preiselbeeren" enthält zwar
+        //    "reis", aber mittendrin, also zählt es nicht.
+        if (key.length < MIN_COMPOUND || s.length <= key.length) continue;
+        if (s.startsWith(key)) {
+          if (claim(ti, 0, key.length)) hits.push({ entry, tokenIndex: ti });
+        } else if (s.endsWith(key)) {
+          if (claim(ti, s.length - key.length, s.length)) hits.push({ entry, tokenIndex: ti });
+        }
       }
     }
+
+    // In Lesereihenfolge ausgeben, nicht in Reihenfolge der Begriffslänge
+    hits.sort((a, b) => a.tokenIndex - b.tokenIndex);
+
+    const items = hits.map(h => {
+      const f = h.entry.food;
+      const q = findQuantity(text, tokens[h.tokenIndex].start, f);
+      const grams = q.grams !== null ? q.grams : f.portion * q.factor;
+      return {
+        name: f.name,
+        grams: Math.round(grams),
+        kcal: Math.round(f.per.kcal * grams / 100),
+        protein: Math.round(f.per.p * grams / 100 * 10) / 10,
+        unit: f.unit
+      };
+    });
 
     const kcal = items.reduce((s, i) => s + i.kcal, 0);
     const protein = Math.round(items.reduce((s, i) => s + i.protein, 0) * 10) / 10;
